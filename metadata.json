@@ -1,0 +1,6 @@
+{
+  "name": "Dongeng Kertas",
+  "description": "Aplikasi membaca cerita anak interaktif dengan efek membalik halaman buku 3D seperti FlipHTML5.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

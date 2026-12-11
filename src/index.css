@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #eef1f5;
+    color: #18181b;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0e1116;
+    color: #f4f4f5;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-book {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D FlipHTML5 Book Stage Physics */
+.flipbook-perspective {
+  perspective: 2400px;
+  perspective-origin: 50% 48%;
+}
+
+.flipbook-sheet {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.flipbook-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flipbook-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle natural paper grain & book spine lighting */
+.book-paper-surface {
+  background-color: #fcfbf8;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.75) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(245, 240, 228, 0.2) 0%, rgba(252, 251, 248, 0) 14%, rgba(240, 233, 218, 0.22) 100%);
+}
+
+html.dark .book-paper-surface {
+  background-color: #1c2028;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.03) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(10, 12, 16, 0.25) 0%, rgba(28, 32, 40, 0) 14%, rgba(10, 12, 16, 0.35) 100%);
+}
+
+/* Spine gutter shadows */
+.spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(24, 24, 27, 0.18) 0%,
+    rgba(24, 24, 27, 0.07) 6%,
+    rgba(24, 24, 27, 0.015) 16%,
+    transparent 28%
+  );
+}
+
+.spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(24, 24, 27, 0.18) 0%,
+    rgba(24, 24, 27, 0.07) 6%,
+    rgba(24, 24, 27, 0.015) 16%,
+    transparent 28%
+  );
+}
+
+html.dark .spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.24) 8%,
+    rgba(0, 0, 0, 0.06) 20%,
+    transparent 34%
+  );
+}
+
+html.dark .spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.24) 8%,
+    rgba(0, 0, 0, 0.06) 20%,
+    transparent 34%
+  );
+}
+
+/* Drop cap styling matching classic storybook page 1 in the uploaded videos */
+.storybook-dropcap::first-letter {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 3.15rem;
+  font-weight: 500;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.5rem;
+  margin-top: 0.18rem;
+}
+
+@keyframes flipSingleNext {
+  0% {
+    opacity: 0.45;
+    transform: perspective(1400px) rotateY(22deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes flipSinglePrev {
+  0% {
+    opacity: 0.45;
+    transform: perspective(1400px) rotateY(-22deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipbook-sheet,
+  .flipbook-stage-glide {
+    transition-duration: 120ms !important;
+  }
+}
+
+/* Corak geometris budaya Papua (noken & ukiran Lembah Baliem) */
+.papua-canvas-pattern {
+  background-color: #f4ece0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239a3412' stroke-width='1' stroke-opacity='0.11'%3E%3Cpath d='M32 4L60 32L32 60L4 32Z'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3Cpath d='M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23b45309' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html.dark .papua-canvas-pattern {
+  background-color: #13110f;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-width='1' stroke-opacity='0.09'%3E%3Cpath d='M32 4L60 32L32 60L4 32Z'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3Cpath d='M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f59e0b' fill-opacity='0.1' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
